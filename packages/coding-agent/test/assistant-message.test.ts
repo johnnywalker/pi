@@ -1,5 +1,5 @@
 import type { AssistantMessage } from "@earendil-works/pi-ai";
-import type { TuiMouseEvent } from "@earendil-works/pi-tui";
+import { getCopyParts, type TuiMouseEvent } from "@earendil-works/pi-tui";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { AssistantMessageComponent } from "../src/modes/interactive/components/assistant-message.ts";
 import { UserMessageComponent } from "../src/modes/interactive/components/user-message.ts";
@@ -88,6 +88,14 @@ describe("AssistantMessageComponent", () => {
 		expect(second).toBe(first);
 		expect(second[0]!.split(OSC133_ZONE_START)).toHaveLength(2);
 		expect(second[second.length - 1]!.split(OSC133_ZONE_END)).toHaveLength(2);
+	});
+
+	test("keeps the Markdown copy sidecar on the zoned lines", () => {
+		initTheme("dark");
+
+		const component = new AssistantMessageComponent(createAssistantMessage([{ type: "text", text: "hello" }]));
+
+		expect(getCopyParts(component.render(40))).toBeDefined();
 	});
 
 	test("does not add OSC 133 zone markers when assistant message contains tool calls", () => {

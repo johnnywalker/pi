@@ -1,3 +1,4 @@
+import { getCopyParts } from "@earendil-works/pi-tui";
 import { describe, expect, test } from "vitest";
 import { UserMessageComponent } from "../src/modes/interactive/components/user-message.ts";
 import { initTheme } from "../src/modes/interactive/theme/theme.ts";
@@ -35,6 +36,12 @@ describe("UserMessageComponent", () => {
 		expect(second).toBe(first);
 		expect(second[0]!.split(OSC133_ZONE_START)).toHaveLength(2);
 		expect(second[2]!.split(OSC133_ZONE_END)).toHaveLength(2);
+	});
+
+	test("keeps the Markdown copy sidecar on the zoned lines", () => {
+		initTheme("dark");
+
+		expect(getCopyParts(new UserMessageComponent("hello").render(20))).toBeDefined();
 	});
 
 	test("chains Markdown transformers with user message context", () => {
